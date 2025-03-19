@@ -60,11 +60,11 @@ window.visitorId = null;
 // Initialize the agent at application startup.
 async function initializeFingerprintJS() {
     try {
-        // const FingerprintJS = await import('/$jsUrl');
-        // const fp = await FingerprintJS.load();
-        
-        const FingerprintJS = await import('https://openfpcdn.io/fingerprintjs/v4');
+        const FingerprintJS = await import('/$jsUrl');
         const fp = await FingerprintJS.load();
+        
+        // const FingerprintJS = await import('https://openfpcdn.io/fingerprintjs/v4');
+        // const fp = await FingerprintJS.load();
 
         // Get the visitor identifier when you need it.
         const result = await fp.get();
