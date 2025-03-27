@@ -52,7 +52,7 @@ class Myfingerprintjsv4 {
     // 1. 加载外部 index.js
     final Completer<void> scriptLoadCompleter = Completer<void>();
 
-    final jsUrl = 'assets/packages/myfingerprintjsv4/assets/js/fingerprintjsv4.min.js';
+    final jsUrl = './assets/packages/myfingerprintjsv4/assets/js/fingerprintjsv4.min.js';
     print("jsUrl:$jsUrl");
 
     final web.HTMLScriptElement externalScript =
@@ -64,7 +64,7 @@ window.visitorId = null;
 // Initialize the agent at application startup.
 async function initializeFingerprintJS() {
     try {
-        const FingerprintJS = await import('/$jsUrl');
+        const FingerprintJS = await import('$jsUrl');
         const fp = await FingerprintJS.load();
         
         // const FingerprintJS = await import('https://openfpcdn.io/fingerprintjs/v4');
