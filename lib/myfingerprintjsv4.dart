@@ -35,7 +35,11 @@ class Myfingerprintjsv4 {
         }
         final visitorIdOnJs = globalContext['visitorId'];
         print("Myfingerprintjsv4初始化成功:$visitorIdOnJs");
-        visitorId = visitorIdOnJs.toString();
+        if (visitorIdOnJs == null) {
+          // nothing
+        } else {
+          visitorId = visitorIdOnJs.toString();
+        }
       },
     );
     return visitorId;
@@ -48,7 +52,7 @@ class Myfingerprintjsv4 {
     // 1. 加载外部 index.js
     final Completer<void> scriptLoadCompleter = Completer<void>();
 
-    final jsUrl = ui.assetManager.getAssetUrl('packages/myfingerprintjsv4/assets/js/fingerprintjsv4.min.js');
+    final jsUrl = 'assets/packages/myfingerprintjsv4/assets/js/fingerprintjsv4.min.js';
     print("jsUrl:$jsUrl");
 
     final web.HTMLScriptElement externalScript =
